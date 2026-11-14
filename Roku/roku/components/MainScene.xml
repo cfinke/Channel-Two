@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <interface>
+        <!-- Set by main.brs: a stream URL to play, or "" to search the network for one. -->
+        <field id="launchUrl" type="string" alwaysNotify="true" onChange="onLaunchUrl" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+
+    <children>
+        <Video id="video" width="1920" height="1080" enableUI="false" />
+
+        <!-- Shown for a few seconds when OK is pressed: the title of what's playing, and a
+             progress bar with the time elapsed on its left and the time remaining on its right. -->
+        <Rectangle id="titleBar" visible="false" width="1920" height="190" color="0x101418D9" translation="[0, 890]">
+            <Label
+                id="titleLabel"
+                font="font:MediumBoldSystemFont"
+                width="1040"
+                height="60"
+                vertAlign="center"
+                translation="[80, 28]" />
+            <!-- The audio track switcher, like "Audio:  <  English  >", shown when what's playing has
+                 more than one audio track. Left and right change track while the bar is up. -->
+            <Label
+                id="audioSwitcher"
+                visible="false"
+                font="font:SmallSystemFont"
+                color="0xFFFFFFFF"
+                width="700"
+                height="60"
+                horizAlign="right"
+                vertAlign="center"
+                translation="[1140, 28]" />
+            <Label
+                id="elapsedLabel"
+                font="font:SmallSystemFont"
+                color="0xB8C0CCFF"
+                width="150"
+                height="40"
+                vertAlign="center"
+                translation="[80, 110]" />
+            <Label
+                id="remainingLabel"
+                font="font:SmallSystemFont"
+                color="0xB8C0CCFF"
+                width="150"
+                height="40"
+                horizAlign="right"
+                vertAlign="center"
+                translation="[1690, 110]" />
+            <!-- The track runs from x=250 to x=1670; MainScene.brs sizes the filled part and places the scrubber. -->
+            <Group id="progress" translation="[250, 130]">
+                <Rectangle id="progressTrack" width="1420" height="6" color="0xFFFFFF40" translation="[0, -3]" />
+                <Rectangle id="progressFill" width="0" height="6" color="0xE53935FF" translation="[0, -3]" />
+                <Poster id="scrubber" uri="pkg:/images/scrubber.png" width="24" height="24" blendColor="0xE53935FF" translation="[-12, -12]" />
+            </Group>
+        </Rectangle>
+
+        <!-- The choice of audio tracks, shown when * is pressed. MainScene.brs adds a row per track to
+             audioMenuRows, places the highlight behind the chosen row, and sizes the panel to fit. -->
+        <Rectangle id="audioMenu" visible="false" width="720" height="200" color="0x101418F2" translation="[1140, 80]">
+            <Label
+                text="Audio"
+                font="font:MediumBoldSystemFont"
+                width="640"
+                height="60"
+                vertAlign="center"
+                translation="[40, 24]" />
+            <Rectangle id="audioMenuHighlight" width="680" height="64" color="0xE53935FF" translation="[20, 100]" />
+            <Group id="audioMenuRows" translation="[40, 100]" />
+        </Rectangle>
+
+        <!-- Shown whenever the stream isn't playing. -->
+        <Rectangle id="overlay" width="1920" height="1080" color="0x101418FF">
+            <Poster
+                uri="pkg:/images/logo.png"
+                width="256"
+                height="256"
+                translation="[832, 200]" />
+            <Label
+                id="title"
+                text="Channel Two"
+                font="font:LargeBoldSystemFont"
+                width="1920"
+                horizAlign="center"
+                translation="[0, 500]" />
+            <Label
+                id="status"
+                font="font:MediumSystemFont"
+                color="0xB8C0CCFF"
+                width="1520"
+                wrap="true"
+                horizAlign="center"
+                translation="[200, 600]" />
+        </Rectangle>
+
+        <Timer id="retryTimer" duration="4" repeat="false" />
+        <Timer id="titleTimer" duration="5" repeat="false" />
+        <Timer id="watchdog" duration="1" repeat="true" />
+        <Timer id="audioMenuTimer" duration="12" repeat="false" />
+    </children>
+</component>

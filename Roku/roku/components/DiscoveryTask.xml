@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="DiscoveryTask" extends="Task">
+    <interface>
+        <!-- The stream URL announced by the Mac app, or "" if nobody answered. -->
+        <field id="url" type="string" value="" />
+        <!-- The last stream URL this Roku used, or "". -->
+        <field id="cachedUrl" type="string" value="" />
+        <!-- Set when the search has finished. -->
+        <field id="done" type="boolean" alwaysNotify="true" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/DiscoveryTask.brs" />
+</component>

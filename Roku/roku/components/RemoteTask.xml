@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="RemoteTask" extends="Task">
+    <interface>
+        <!-- The title of what's being broadcast, or "" if unknown. -->
+        <field id="title" type="string" value="" />
+        <!-- How far through it is: time elapsed ("12:34"), time left ("-15:20", or "" if its length
+             is unknown) and the fraction played (0 to 1). "elapsed" is always set last. -->
+        <field id="fraction" type="float" value="0" />
+        <field id="remaining" type="string" value="" />
+        <field id="elapsed" type="string" value="" />
+        <!-- The Mac app's status URL (http://…/current), or "" to idle. -->
+        <field id="url" type="string" value="" />
+        <!-- The broadcast's epoch, which changes whenever it jumps somewhere else; "" while the Mac app can't be reached. -->
+        <!-- (Not called "state": Task nodes already have a field of that name, for their own use.) -->
+        <field id="epoch" type="string" value="" />
+        <!-- A number that changes each time a new video starts (but not on a jump within one). -->
+        <field id="video" type="string" value="" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/RemoteTask.brs" />
+</component>
